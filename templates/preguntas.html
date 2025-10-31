@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Encuesta</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h2>Hola, {{ usuario }} 👋</h2>
+        <p>Por favor, completa tus datos y responde las preguntas.</p>
+
+        <form method="post">
+    <label>Nombre:</label>
+    <input type="text" name="nombre" required>
+
+    <label>Apellido:</label>
+    <input type="text" name="apellido" required>
+
+    <label>Teléfono:</label>
+    <input type="text" name="telefono">
+
+    <label>Correo:</label>
+    <input type="email" name="correo" required>
+
+    <label>¿Qué es una lista en Python?</label>
+    <input type="text" name="pregunta1" required>
+
+    <label>¿Para qué sirve la función `len()` en Python?</label>
+    <input type="text" name="pregunta2" required>
+
+    <label>¿Qué es un diccionario en Python?</label>
+    <input type="text" name="pregunta3" required>
+
+    <button type="submit">Enviar</button>
+</form>
+
+    </div>
+</body>
+</html>

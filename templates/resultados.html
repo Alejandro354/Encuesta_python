@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Resultados</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h2>📈 Resultados de la Encuesta</h2>
+
+        <!-- Puntuación de Entrevistadores -->
+        <h3>Puntuación de Entrevistadores</h3>
+        <table>
+            <tr>
+                <th>Entrevistador</th>
+                <th>Puntos</th>
+            </tr>
+            {% for entrevistador in entrevistadores %}
+            <tr>
+                <td>{{ entrevistador['entrevistador'] }}</td>
+                <td>{{ entrevistador['puntos'] }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+
+        {% if mejor_entrevistador %}
+        <p style="color:green; font-weight:bold; margin-top: 15px;">
+            🎉 {{ mejor_entrevistador }} es el mejor entrevistador con {{ mejor_puntuacion }} puntos.
+        </p>
+        {% endif %}
+
+        <a href="{{ url_for('logout') }}" class="btn">Cerrar sesión</a>
+    </div>
+</body>
+</html>
